@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027 ADI Tech Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* 2027 ADI Tech Day 報名頁 v12
+   版面：膠囊軌道＋立體光澤 icon；寬度 1180、區塊間距 110(同虎科頁)。
+   字級只用 8 級(12/14/16/20/40/48/64/80)。層次：遠景模糊光球＋近景 icon、元素跨區塊、淡藍底點陣紋理、每段一個外框大字。
+   動態只有三處：首屏軌道光軌、標籤滾動帶、世界地圖連線流動。 */
+:root{
+  --blue:#1F4BFF;  --blue-l:#6C86FF;
+  --ice:#F0F3FF;   --navy:#0B1638;    --paper:#FFFFFF;
+  --coral:#FF6A4D; --pink:#FF8FB0;
+  --sub:#5A6482;   --line:#E2E7F5;    --dots:#D3DBF6;
+  --grad-blue:linear-gradient(100deg,#3B63FF 0%,#1F4BFF 40%,#2A2FE8 100%);
+  --grad-warm:linear-gradient(120deg,#FF9DB8 0%,#FF7A62 55%,#FF6A4D 100%);
+  --gloss:radial-gradient(120% 140% at 0% 0%,rgba(255,255,255,.22),transparent 42%);
+  --f-disp:'Plus Jakarta Sans','Noto Sans TC',system-ui,sans-serif;
+  --f-body:'Noto Sans TC','Plus Jakarta Sans',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  /* 字級 8 級 */
+  --t-xs:12px; --t-sm:14px; --t-base:16px; --t-md:20px;
+  --t-h2:clamp(28px,3.4vw,40px); --t-num:clamp(36px,4vw,48px);
+  --t-hero:64px; --t-xl:clamp(56px,6.4vw,80px);
+  --r-card:28px; --r-panel:40px;
+  --gut:32px;
+  color-scheme:light;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip;font-family:var(--f-body);font-size:var(--t-base);line-height:1.75;color:var(--navy);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px));box-sizing:content-box;position:relative}
+section{padding-block:110px;position:relative}
+
+/* 淡藍底＋點陣紋理 */
+.bg-ice{background:var(--ice);overflow:hidden}
+.bg-ice::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(var(--dots) 1.2px,transparent 1.6px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);opacity:.8}
+/* 外框大字 */
+.ghost{position:absolute;pointer-events:none;user-select:none;font-family:var(--f-disp);font-weight:800;line-height:.8;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px rgba(31,75,255,.12);white-space:nowrap}
+
+/* 共用 */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:var(--t-xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);background:#fff;padding:6px 14px 6px 10px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--coral)}
+.h2{font-size:var(--t-h2);font-weight:900;line-height:1.5;margin-top:18px;text-wrap:balance}
+.hcap{display:inline;padding:.04em .42em;margin:0 .06em;border-radius:999px;box-shadow:inset 0 0 0 2.5px var(--blue);color:var(--blue);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lead{color:var(--sub);font-size:var(--t-base);line-height:1.9;max-width:36em;margin-top:14px}
+.head{margin-bottom:48px;position:relative}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:var(--t-base);padding:14px 28px;border-radius:999px;background:var(--navy);color:#fff;white-space:nowrap;transition:background .2s,transform .2s}
+.btn:hover{background:var(--blue);transform:translateY(-2px)}
+.btn svg{width:16px;height:16px}
+.btn.line{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.btn.line:hover{background:var(--ice)}
+.btn.white{background:#fff;color:var(--blue)}
+.btn.white:hover{background:var(--ice)}
+.ico{display:block;flex:none;filter:drop-shadow(0 8px 10px rgba(11,22,56,.22))}
+.ico.chipfit{transform:scale(1.15)}
+.orb{border-radius:50%;flex:none;box-shadow:0 14px 26px rgba(11,22,56,.20),inset -6px -8px 16px rgba(0,0,0,.16)}
+.orb.coral{background:radial-gradient(circle at 32% 28%,#fff 0 4%,#FFD0BC 11%,#FF8A5C 38%,#F2502F 70%,#B92B17 100%)}
+.orb.blue{background:radial-gradient(circle at 32% 28%,#fff 0 4%,#B9C8FF 12%,#5C78FF 40%,#2A2FE8 72%,#14168F 100%)}
+.orb.metal{background:radial-gradient(circle at 32% 28%,#fff 0 6%,#F1F4FB 16%,#C3CCE0 45%,#8A96B5 78%,#5E6A8C 100%)}
+.orb.pink{background:radial-gradient(circle at 32% 28%,#fff 0 4%,#FFD6E2 12%,#FF8FB0 42%,#E2557E 78%,#A82F55 100%)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* NAV */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-color:var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:74px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:28px;width:auto}
+.mini{display:inline-flex;align-items:center;height:30px;padding:0 12px 0 3px;border-radius:999px;background:var(--grad-blue);color:#fff;font-family:var(--f-disp);font-weight:800;font-size:var(--t-xs);letter-spacing:.02em;white-space:nowrap}
+.mini b{display:inline-flex;align-items:center;height:24px;padding:0 10px;margin-right:8px;border-radius:999px;background:#fff;color:var(--navy)}
+.mini b i{font-style:normal;color:var(--blue);margin-right:4px}
+.nav-links{display:flex;gap:30px;font-size:var(--t-sm);font-weight:500;color:var(--sub)}
+.nav-links a:hover{color:var(--navy)}
+.nav .btn{padding:10px 22px;font-size:var(--t-sm)}
+
+/* ═════ HERO ═════ */
+.hero{padding-block:64px 0;overflow-x:clip}
+.hero-in{max-width:960px;margin:0 auto;position:relative}
+.depth{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.track{--rh:clamp(60px,8vw,104px);position:relative;z-index:1}
+.row{position:relative;height:var(--rh);display:flex;align-items:center;gap:clamp(10px,1.6vw,20px);padding-left:var(--pl,0);padding-right:var(--pr,0)}
+.row::before{content:'';position:absolute;top:0;bottom:0;left:var(--bl);right:var(--br);border-radius:999px;z-index:0;background:var(--gloss),var(--grad-blue)}
+.r2::before{background:radial-gradient(55% 190% at 3% 50%,rgba(255,130,165,.85),transparent 62%),var(--gloss),var(--grad-blue)}
+.sheen{position:absolute;top:0;bottom:0;left:var(--bl);right:var(--br);border-radius:999px;overflow:hidden;z-index:0;pointer-events:none}
+.sheen::after{content:'';position:absolute;top:0;bottom:0;width:30%;left:-35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38) 50%,transparent);transform:skewX(-18deg);animation:sweep 4.2s cubic-bezier(.5,0,.3,1) infinite;animation-delay:var(--dl,0s)}
+@keyframes sweep{0%{left:-35%}45%,100%{left:120%}}
+.row > *:not(.sheen){position:relative;z-index:1;flex:none}
+.push{margin-left:auto}
+.cap{display:inline-flex;align-items:center;height:calc(var(--rh) - 12px);padding:0 calc(var(--rh) * .34);border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2px var(--blue),0 14px 30px rgba(11,22,56,.10);
+  font-family:var(--f-disp);font-weight:800;font-size:calc(var(--rh) * .6);letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.cap .c{color:var(--blue)}
+.on-blue{font-family:var(--f-disp);font-weight:800;font-size:calc(var(--rh) * .6);letter-spacing:-.03em;line-height:1;color:#fff;padding-left:calc(var(--rh) * .34);white-space:nowrap}
+.node{width:calc(var(--rh) - 16px);aspect-ratio:1;display:grid;place-items:center;position:relative}
+.node .ico{width:70%;height:70%}
+.node.ring::after{content:'';position:absolute;inset:14%;border-radius:50%;box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.5);pointer-events:none}
+.chipnode{overflow:visible}
+.chipnode .orb{position:absolute;inset:0}
+.chipnode .chip3d{position:absolute;width:150%;height:auto;right:-40%;top:-50%;filter:drop-shadow(0 12px 14px rgba(11,22,56,.32));animation:bob 4s ease-in-out infinite}
+.card{display:flex;align-items:center;gap:12px;height:calc(var(--rh) - 26px);padding:0 22px 0 10px;border-radius:999px;background:#fff;box-shadow:0 14px 30px rgba(11,22,56,.16)}
+.card .ico{width:calc(var(--rh) - 44px);height:calc(var(--rh) - 44px)}
+.card small{display:block;font-family:var(--f-mono);font-size:var(--t-xs);font-weight:700;letter-spacing:.1em;color:var(--coral);line-height:1.3}
+.card b{display:block;font-size:var(--t-base);font-weight:900;line-height:1.35;white-space:nowrap}
+.go{width:calc(var(--rh) - 16px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--blue);transition:transform .25s}
+.go svg{width:40%;height:40%}
+.go:hover{transform:rotate(-45deg)}
+.spark{position:absolute;border-radius:50%;pointer-events:none;z-index:2}
+.hero-copy{text-align:center;margin:56px auto 0;max-width:640px;position:relative;z-index:1}
+.hero-copy p{font-size:var(--t-md);line-height:1.8;color:var(--sub);text-wrap:balance}
+.hero-copy p b{color:var(--navy)}
+.hero-copy .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.info{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);margin:56px 0 -60px;background:#fff;border-radius:var(--r-card);box-shadow:0 24px 60px rgba(11,22,56,.12);padding:8px}
+.info > div{display:flex;align-items:center;gap:14px;padding:20px 20px;min-width:0}
+.info > div + div{border-left:1px solid var(--line)}
+.info .ico{width:44px;height:44px}
+.info span{display:block;font-family:var(--f-mono);font-size:var(--t-xs);font-weight:700;letter-spacing:.1em;color:var(--blue);line-height:1.4}
+.info b{display:block;font-size:var(--t-base);font-weight:700;line-height:1.45}
+.info small{display:block;font-size:var(--t-xs);color:var(--sub);line-height:1.5}
+
+/* ═════ 標籤滾動帶 ═════ */
+#gain{padding-top:calc(60px + 56px)}
+.marquee{position:relative;overflow:hidden;margin-bottom:84px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq{display:flex;gap:12px;width:max-content;animation:mq 38s linear infinite}
+.marquee:hover .mq{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq span{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:var(--t-sm);font-weight:700;padding:10px 18px;border-radius:999px;background:#fff;box-shadow:0 6px 16px rgba(11,22,56,.06);white-space:nowrap}
+.mq span i{width:10px;height:10px;border-radius:50%}
+.mq span.b{background:var(--grad-blue);color:#fff}
+
+/* ═════ 你會得到 ═════ */
+.gains{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+.gain{background:#fff;border-radius:var(--r-card);padding:30px 26px 28px;display:flex;flex-direction:column}
+.gain .ico{width:64px;height:64px;margin-bottom:20px}
+.gain h3{font-size:var(--t-md);font-weight:900;line-height:1.4}
+.gain p{font-size:var(--t-sm);color:var(--sub);margin-top:8px;line-height:1.8;flex:1}
+.gain .tag{align-self:flex-start;margin-top:18px;font-family:var(--f-mono);font-size:var(--t-xs);font-weight:700;letter-spacing:.06em;color:var(--blue);background:var(--ice);padding:4px 12px;border-radius:999px}
+.gain.hl{background:var(--gloss),var(--grad-blue);color:#fff}
+.gain.hl p{color:#DCE3FF}
+.gain.hl .tag{background:rgba(255,255,255,.18);color:#fff}
+
+/* ═════ 關於 ADI ═════ */
+.adi-in{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
+.adi-photo{position:relative}
+.adi-photo .frame{position:relative;border-radius:var(--r-panel);overflow:hidden;aspect-ratio:4/4.3;max-width:100%}
+.adi-photo img{width:100%;height:100%;object-fit:cover}
+.adi-photo .frame::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(31,75,255,.0) 40%,rgba(31,75,255,.35) 100%);mix-blend-mode:multiply}
+.adi-photo .sticker{position:absolute;right:-22px;top:-28px;width:96px;height:96px;animation:bob 5s ease-in-out infinite}
+.adi-photo .capt{position:absolute;left:18px;bottom:18px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:8px 18px 8px 8px;box-shadow:0 12px 28px rgba(11,22,56,.16)}
+.adi-photo .capt .ico{width:32px;height:32px}
+.adi-photo .capt b{display:block;font-size:var(--t-sm);font-weight:900;line-height:1.3}
+.adi-photo .capt small{display:block;font-size:var(--t-xs);color:var(--sub);line-height:1.3}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}
+.stat{border-radius:var(--r-card);padding:24px 24px 22px;background:var(--ice);position:relative}
+.stat b{display:block;font-family:var(--f-disp);font-weight:800;font-size:var(--t-num);line-height:1;letter-spacing:-.02em;color:var(--blue);font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:var(--t-sm);color:var(--sub);margin-top:10px}
+.stat.hl{background:var(--gloss),var(--grad-blue)}
+.stat.hl b{color:#fff}
+.stat.hl span{color:#D6DEFF}
+.src{font-size:var(--t-xs);color:var(--sub);margin-top:14px}
+
+/* 世界地圖 */
+.map{position:relative;margin-top:56px;border-radius:var(--r-panel);background:var(--ice);overflow:hidden;padding:32px 36px 28px}
+.map-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;position:relative;z-index:1}
+.map-head h3{font-size:var(--t-md);font-weight:900;line-height:1.4}
+.map-head p{font-size:var(--t-sm);color:var(--sub)}
+.map svg{display:block;width:100%;height:auto;margin-top:8px}
+.map .lb{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;fill:#5A6482;letter-spacing:.04em}
+.map .lb.tw{fill:#FF6A4D;font-size:15px}
+.map .lb.hq{fill:#0B1638}
+.map .grat{fill:none;stroke:#D3DBF6;stroke-width:.7;stroke-dasharray:2 4}
+.arc-base{fill:none;stroke-width:1.2;stroke-opacity:.75;stroke-linecap:round}
+.arc-flow{fill:none;stroke:#fff;stroke-width:1.8;stroke-dasharray:2 14;stroke-linecap:round;opacity:.9;animation:flow 1.6s linear infinite}
+.packet{fill:#fff;stroke:#1F4BFF;stroke-width:1.6}
+.arc-minor{fill:none;stroke:#6C86FF;stroke-width:1;stroke-opacity:.5;stroke-linecap:round}
+.map svg text{paint-order:stroke;stroke:#F0F3FF;stroke-width:5px;stroke-linejoin:round}
+.map .callout{fill:none;stroke:#8A95B5;stroke-width:1}
+.map .callout.hq{stroke:#0B1638}
+.map .callout.tw{stroke:#FF6A4D}
+.map .leader{fill:none;stroke:#8A95B5;stroke-width:1;stroke-dasharray:2 2}
+.map .leader.hq{stroke:#0B1638}
+.map .leader.tw{stroke:#FF6A4D}
+.map .minor-halo{fill:#6C86FF;opacity:.14}
+.map .minor{fill:#6C86FF;stroke:#fff;stroke-width:1.5;opacity:.85}
+.map .ring{fill:none;stroke-width:1.2;stroke-opacity:.4}
+.map .co{font-family:'Noto Sans TC',sans-serif;font-size:12px;font-weight:500;fill:#6B7697;letter-spacing:.02em}
+.map .co.tw{fill:#FF8A70}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.cities{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;position:relative;z-index:1}
+.city{display:inline-flex;align-items:center;gap:8px;font-size:var(--t-sm);font-weight:700;padding:6px 14px;border-radius:999px;background:#fff}
+.city small{font-size:var(--t-xs);font-weight:500;color:var(--sub)}
+.city.hq{background:var(--navy);color:#fff}
+.city.hq small{color:#B8C2E0}
+.city.tw{background:var(--grad-warm);color:#fff}
+.city.tw small{color:#FFE9E3}
+
+/* ═════ 車隊分享(深藍，圓角板) ═════ */
+.teams{background:var(--navy);color:#fff;overflow:hidden;border-radius:56px;margin-inline:max(12px,env(safe-area-inset-left,0px))}
+.teams::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(36% 50% at 10% 0%,rgba(31,75,255,.45),transparent 70%),radial-gradient(30% 40% at 95% 100%,rgba(255,143,176,.22),transparent 70%)}
+.teams .eyebrow{background:rgba(255,255,255,.08);box-shadow:none;color:#C9D3FF}
+.teams .hcap{box-shadow:inset 0 0 0 2.5px #fff;color:#fff}
+.teams .lead{color:#B8C2E0}
+.teams .ghost{right:-20px;top:40px;font-size:240px;-webkit-text-stroke:2px rgba(255,255,255,.07)}
+.teams-head{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:48px;position:relative}
+.teams-head .lead{margin:0}
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:16px;position:relative}
+.topic{display:grid;grid-template-columns:64px 1fr;gap:20px;align-items:start;padding:28px 28px 26px;border-radius:var(--r-card);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+.topic .ico{width:64px;height:64px}
+.topic h3{font-size:var(--t-md);font-weight:900;line-height:1.4}
+.topic p{font-size:var(--t-sm);color:#B8C2E0;margin-top:6px;line-height:1.8}
+.topic.hl{background:var(--gloss),var(--grad-blue);box-shadow:none}
+.topic.hl p{color:#DCE3FF}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font-family:var(--f-mono);font-size:var(--t-xs);font-weight:700;padding:4px 11px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28);color:#E6EBFF}
+.schools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:40px;padding-top:30px;border-top:1px solid rgba(255,255,255,.12);position:relative}
+.schools .l{font-family:var(--f-mono);font-size:var(--t-xs);font-weight:700;letter-spacing:.12em;color:#8E9BC7;margin-right:8px}
+.school{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:var(--t-sm);padding:8px 18px 8px 10px;border-radius:999px;background:rgba(255,255,255,.08)}
+.school i{width:14px;height:14px}
+.teams .note{font-size:var(--t-xs);color:#8E9BC7;margin-top:16px;position:relative}
+
+/* ═════ 議程 ═════ */
+.agenda .ghost{left:-10px;bottom:30px;font-size:clamp(140px,18vw,240px)}
+.agenda-in{display:grid;grid-template-columns:.8fr 1.5fr;gap:72px;align-items:start;position:relative}
+.datecap{display:inline-flex;align-items:center;gap:14px;margin-top:28px;padding:8px 26px 8px 8px;border-radius:999px;color:#fff;background:var(--gloss),var(--grad-blue)}
+.datecap .orb{width:52px;height:52px;display:grid;place-items:center}
+.datecap .ico{width:64%;height:64%}
+.datecap b{display:block;font-family:var(--f-disp);font-weight:800;font-size:var(--t-md);line-height:1.1}
+.datecap span{display:block;font-size:var(--t-xs);color:#D6DEFF;margin-top:3px}
+.tl{list-style:none;position:relative;display:grid;gap:12px}
+.tl::before{content:'';position:absolute;left:48px;top:24px;bottom:24px;border-left:2px dashed #C4CEF2}
+.tl > li{position:relative;display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:center}
+.time{position:relative;z-index:1;width:96px;text-align:center;font-family:var(--f-mono);font-weight:700;font-size:var(--t-sm);color:#fff;background:var(--blue);padding:6px 0;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.slot{background:#fff;border-radius:22px;padding:18px 24px}
+.slot h3{font-size:var(--t-base);font-weight:700;line-height:1.5}
+.slot p{font-size:var(--t-sm);color:var(--sub);margin-top:2px}
+.tl > li.pm{align-items:start}
+.tl > li.pm .time{margin-top:18px;background:var(--grad-warm)}
+.sub-l{list-style:none;counter-reset:k;display:grid;gap:14px;margin-top:14px}
+.sub-l li{counter-increment:k;display:grid;grid-template-columns:32px 1fr;gap:14px;align-items:start}
+.sub-l li::before{content:counter(k);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-disp);font-weight:800;font-size:var(--t-sm);color:#fff;
+  background:radial-gradient(circle at 32% 28%,#B9C8FF 0 8%,#5C78FF 40%,#2A2FE8 100%)}
+.sub-l b{display:block;font-weight:700;line-height:1.5;font-size:var(--t-base)}
+.sub-l span{display:block;font-size:var(--t-sm);color:var(--sub);line-height:1.7}
+.agenda .note{font-size:var(--t-xs);color:var(--sub);margin-top:18px}
+
+/* ═════ 報名 ═════ */
+.apply{overflow:hidden}
+.apply .ghost{right:-14px;top:30px;font-size:clamp(160px,22vw,300px)}
+.apply-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:44px;position:relative}
+.apply-head .lead{max-width:26em;margin:0;padding-bottom:8px}
+.apply-in{display:grid;grid-template-columns:1fr 1fr;gap:16px;position:relative}
+.box{border-radius:var(--r-card);padding:32px 30px 28px;background:var(--ice)}
+.box h3{font-size:var(--t-md);font-weight:900;margin-bottom:18px;line-height:1.4}
+.chk{list-style:none;display:grid;gap:14px}
+.chk li{display:grid;grid-template-columns:22px 1fr;gap:12px;line-height:1.7}
+.chk li::before{content:'';width:22px;height:22px;margin-top:2px;border-radius:50%;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M6 12.5l4 4 8-9'/></svg>") center/62% no-repeat,radial-gradient(circle at 32% 28%,#C9F7D2 0 8%,#4FD983 42%,#17A957 100%)}
+.dress{margin-top:22px;padding-top:16px;border-top:1px dashed #C4CEF2;font-size:var(--t-sm);color:var(--sub)}
+.dress b{color:var(--navy)}
+.steps{list-style:none;counter-reset:s;display:grid;gap:10px}
+.steps li{counter-increment:s;display:flex;align-items:center;gap:14px;background:#fff;border-radius:999px;padding:8px 22px 8px 8px}
+.steps li::before{content:counter(s);flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-disp);font-weight:800;font-size:var(--t-base);color:#fff;background:var(--grad-blue)}
+.steps b{display:block;font-weight:700;line-height:1.4;font-size:var(--t-base)}
+.steps span{display:block;font-size:var(--t-xs);color:var(--sub);line-height:1.5}
+.steps em{font-style:normal;font-weight:700;color:var(--blue)}
+.iet{margin-top:72px;border-radius:var(--r-panel);padding:48px 48px 44px 200px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;color:#fff;position:relative;
+  background:radial-gradient(70% 120% at 100% 0%,rgba(255,255,255,.25),transparent 60%),var(--grad-warm)}
+.iet > .ico{position:absolute;left:40px;top:-44px;width:132px;height:132px;animation:bob 5s ease-in-out infinite}
+.iet .eyebrow{background:rgba(255,255,255,.2);box-shadow:none;color:#fff}
+.iet .eyebrow::before{background:#fff}
+.iet h3{font-size:var(--t-h2);font-weight:900;line-height:1.35;margin-top:14px}
+.iet p{font-size:var(--t-sm);line-height:1.85;color:#FFF1EC;margin-top:10px}
+.iet-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.iet-nums div{background:rgba(255,255,255,.18);border-radius:22px;padding:18px 8px;text-align:center}
+.iet-nums b{display:block;font-family:var(--f-disp);font-weight:800;font-size:36px;line-height:1;white-space:nowrap}
+.iet-nums span{display:block;font-size:var(--t-xs);color:#FFF1EC;margin-top:8px}
+.disc{font-size:var(--t-xs);color:var(--sub);margin-top:18px}
+
+/* ═════ 合作單位＋結尾 ═════ */
+.partners{display:flex;align-items:center;gap:36px;flex-wrap:wrap;padding-block:0 72px}
+.partners .l{font-family:var(--f-mono);font-size:var(--t-xs);font-weight:700;letter-spacing:.12em;color:var(--sub);min-width:120px}
+.logos{display:flex;flex-wrap:wrap;gap:14px}
+.logo{width:200px;height:88px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;padding:16px 30px}
+.logo img{max-width:min(100%,150px);max-height:52px;object-fit:contain}
+.final{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+.endcta{border-radius:var(--r-panel);padding:48px 46px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:28px;position:relative;
+  background:radial-gradient(55% 120% at 0% 100%,rgba(255,130,165,.6),transparent 60%),var(--gloss),var(--grad-blue)}
+.endcta small{font-family:var(--f-mono);font-size:var(--t-xs);font-weight:700;letter-spacing:.12em;color:#D6DEFF}
+.endcta .big{font-family:var(--f-disp);font-weight:800;font-size:var(--t-xl);line-height:.95;letter-spacing:-.03em;margin-top:8px}
+.endcta p{color:#E2E8FF;max-width:24em;margin-top:14px;font-size:var(--t-base)}
+.endcta .btn{align-self:flex-start}
+.endcta .chip3d{position:absolute;right:28px;top:-44px;width:150px;height:auto;filter:drop-shadow(0 16px 18px rgba(11,22,56,.35));animation:bob 4s ease-in-out infinite}
+.endcta .orb{position:absolute;right:96px;top:20px;width:84px;height:84px}
+.visit{border-radius:var(--r-panel);background:var(--ice);overflow:hidden;display:flex;flex-direction:column}
+.visit-info{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:32px 32px 24px}
+.visit-info .ico{width:48px;height:48px}
+.visit-info h3{font-size:var(--t-md);font-weight:900;line-height:1.4}
+.visit-info p{font-size:var(--t-sm);color:var(--sub);margin-top:4px}
+.mail{display:inline-flex;margin-top:10px;font-family:var(--f-mono);font-size:var(--t-sm);font-weight:700;color:var(--blue)}
+.visit iframe{flex:1;min-height:220px;width:calc(100% - 20px);margin:0 10px 10px;border:0;border-radius:30px;filter:grayscale(.2)}
+footer{margin-top:110px;background:var(--navy);color:#8E9BC7}
+.ft{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-block:26px;font-size:var(--t-xs)}
+.ft b{font-family:var(--f-disp);font-weight:800;font-size:var(--t-sm);color:#fff}
+.ft b em{font-style:normal;color:var(--pink)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* RWD */
+@media (max-width:1000px){
+  .nav-links{display:none}
+  .info{grid-template-columns:1fr 1fr}
+  .info > div:nth-child(3){border-left:0}
+  .info > div:nth-child(n+3){border-top:1px solid var(--line)}
+  .gains{grid-template-columns:1fr 1fr}
+  .adi-in,.teams-head,.agenda-in,.apply-in,.final{grid-template-columns:1fr}
+  .adi-in{gap:56px}.teams-head{gap:16px}.agenda-in{gap:40px}
+  .topics{grid-template-columns:1fr}
+  .apply-head{flex-direction:column;align-items:flex-start;gap:14px}
+  .iet{grid-template-columns:1fr;padding:56px 36px 36px}
+  .iet > .ico{left:auto;right:28px;top:-50px;width:104px;height:104px}
+  .final{gap:48px}
+}
+@media (max-width:700px){
+  :root{--gut:16px;--t-md:18px}
+  section{padding-block:80px}
+  .nav-in{height:60px}
+  .brand img{height:21px}
+  .brand{gap:8px}
+  .mini{height:26px;font-size:10px;padding-right:9px}
+  .mini b{height:20px;padding:0 7px;margin-right:6px}
+  .nav .btn{padding:8px 14px;font-size:13px}
+  .hero{padding-top:36px}
+  .track{--rh:60px}
+  .r1{--bl:30%!important;--br:0!important;--pr:8px!important}
+  .r2{--br:0!important;--pr:8px!important}
+  .r2 .card{display:none}
+  .r3{--bl:0!important;--pl:8px!important}
+  .r3 .battery{display:none}
+  .track .spark:nth-of-type(n+4){display:none}
+  .chipnode .chip3d{right:-24%;top:-42%;width:136%}
+  .m-open{display:flex!important;width:max-content;max-width:100%;height:auto!important;margin:22px auto 0;padding:10px 20px 10px 10px!important}
+  .m-open .ico{width:36px!important;height:36px!important}
+  .hero-copy{margin-top:30px}
+  .hero-copy p{font-size:var(--t-base)}
+  .info{grid-template-columns:1fr;margin-bottom:-48px}
+  .info > div + div{border-left:0;border-top:1px solid var(--line)}
+  .info > div{padding:16px 14px}
+  #gain{padding-top:calc(48px + 40px)}
+  .marquee{margin-bottom:56px}
+  .gains{grid-template-columns:1fr}
+  .adi-photo .sticker{width:72px;height:72px;right:-6px;top:-22px}
+  .stats{gap:10px}
+  .stat{padding:20px 18px}
+  .map{padding:24px 16px 20px;border-radius:32px}
+  .teams{border-radius:32px;margin-inline:8px}
+  .teams .ghost{font-size:140px}
+  .topic{grid-template-columns:1fr;gap:12px;padding:24px 22px}
+  .topic .ico{width:56px;height:56px}
+  .tl::before{display:none}
+  .tl > li{grid-template-columns:1fr;gap:8px}
+  .tl > li.pm .time{margin-top:0}
+  .slot{padding:16px 18px}
+  .box{padding:26px 20px}
+  .steps li{border-radius:22px}
+  .iet{padding:56px 22px 28px;margin-top:64px}
+  .iet > .ico{width:88px;height:88px;top:-44px;right:18px}
+  .logos{width:100%;gap:10px}
+  .logo{width:calc(50% - 5px);height:76px}
+  .endcta{padding:56px 24px 32px;border-radius:32px}
+  .endcta .chip3d{width:110px;right:14px;top:-34px}
+  .endcta .orb{right:62px;top:14px;width:60px;height:60px}
+  .visit{border-radius:32px}
+  .visit-info{padding:26px 20px 18px}
+  footer{margin-top:80px}
+}
+.m-open{display:none}
+</style>
+</head>
+<body>
+
+<!-- ══ 立體 icon(漸層＋高光，全頁共用) ══ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#E3E8F3"/><stop offset=".7" stop-color="#A9B4CD"/><stop offset="1" stop-color="#DDE3EF"/></linearGradient>
+    <linearGradient id="gMetalH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#C3CCE0"/><stop offset=".6" stop-color="#8A96B5"/><stop offset="1" stop-color="#E9EDF6"/></linearGradient>
+    <linearGradient id="gDeep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B78A0"/><stop offset="1" stop-color="#2C3553"/></linearGradient>
+    <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7AE"/><stop offset=".5" stop-color="#FFB04D"/><stop offset="1" stop-color="#D9692A"/></linearGradient>
+    <radialGradient id="gDie" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#8EA2FF"/><stop offset=".5" stop-color="#2F45F0"/><stop offset="1" stop-color="#14168F"/></radialGradient>
+    <linearGradient id="gCyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B6B36"/><stop offset=".32" stop-color="#3FCB77"/><stop offset=".45" stop-color="#D2F9DB"/><stop offset=".58" stop-color="#2FBF6A"/><stop offset="1" stop-color="#0A5A2E"/></linearGradient>
+    <radialGradient id="gGlobe" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#C9D4FF"/><stop offset=".45" stop-color="#4A66FF"/><stop offset="1" stop-color="#151A9A"/></radialGradient>
+    <radialGradient id="gHub" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#FFE0D2"/><stop offset=".45" stop-color="#FF7A50"/><stop offset="1" stop-color="#B92B17"/></radialGradient>
+    <linearGradient id="gCoral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB8A0"/><stop offset=".5" stop-color="#FF6A4D"/><stop offset="1" stop-color="#D2391F"/></linearGradient>
+    <linearGradient id="gPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD0DE"/><stop offset=".5" stop-color="#FF8FB0"/><stop offset="1" stop-color="#E0507A"/></linearGradient>
+    <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8EA2FF"/><stop offset=".5" stop-color="#1F4BFF"/><stop offset="1" stop-color="#1A22B8"/></linearGradient>
+    <linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9F7D2"/><stop offset=".5" stop-color="#3FCB77"/><stop offset="1" stop-color="#0B7A3D"/></linearGradient>
+  </defs>
+  <symbol id="i-chip" viewBox="0 0 120 100">
+    <g fill="url(#gGold)">
+      <rect x="6" y="24" width="18" height="7" rx="3"/><rect x="6" y="38" width="18" height="7" rx="3"/><rect x="6" y="52" width="18" height="7" rx="3"/><rect x="6" y="66" width="18" height="7" rx="3"/>
+      <rect x="96" y="24" width="18" height="7" rx="3"/><rect x="96" y="38" width="18" height="7" rx="3"/><rect x="96" y="52" width="18" height="7" rx="3"/><rect x="96" y="66" width="18" height="7" rx="3"/>
+      <rect x="36" y="2" width="7" height="16" rx="3"/><rect x="50" y="2" width="7" height="16" rx="3"/><rect x="64" y="2" width="7" height="16" rx="3"/><rect x="78" y="2" width="7" height="16" rx="3"/>
+    </g>
+    <rect x="22" y="20" width="76" height="70" rx="13" fill="url(#gDeep)"/>
+    <rect x="22" y="12" width="76" height="70" rx="13" fill="url(#gMetal)"/>
+    <rect x="22.5" y="12.5" width="75" height="69" rx="12.5" fill="none" stroke="#fff" stroke-opacity=".8"/>
+    <rect x="37" y="27" width="46" height="40" rx="7" fill="url(#gDie)"/>
+    <path d="M41 33 Q52 29 66 30" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <text x="60" y="56" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="15" fill="#fff">ADI</text>
+  </symbol>
+  <symbol id="i-battery" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="55" rx="13" ry="4.5" fill="#0A4A26"/>
+    <rect x="19" y="14" width="26" height="41" rx="4" fill="url(#gCyl)"/>
+    <ellipse cx="32" cy="14" rx="13" ry="4.5" fill="url(#gMetal)"/>
+    <rect x="27.5" y="7" width="9" height="7" rx="2" fill="url(#gMetalH)"/>
+    <ellipse cx="32" cy="7.5" rx="4.5" ry="1.6" fill="#fff"/>
+    <path d="M34 22 L26 36 H32 L29 47 L38 32 H32 Z" fill="#fff"/>
+  </symbol>
+  <symbol id="i-wheel" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="22" fill="none" stroke="url(#gMetalH)" stroke-width="7"/>
+    <path d="M11 30 Q32 24 53 30 M32 34 V53" stroke="url(#gMetalH)" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="32" cy="32" r="8" fill="url(#gHub)"/>
+    <path d="M18 16 A22 22 0 0 1 40 11" stroke="#fff" stroke-opacity=".9" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-globe" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="27" fill="url(#gGlobe)"/>
+    <g fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"><ellipse cx="32" cy="32" rx="12" ry="27"/><path d="M5 32h54M8.5 19h47M8.5 45h47"/></g>
+    <ellipse cx="22" cy="17" rx="9" ry="5" fill="#fff" fill-opacity=".5" transform="rotate(-25 22 17)"/>
+  </symbol>
+  <symbol id="i-medal" viewBox="0 0 64 64">
+    <path d="M20 34 L12 60 L22 56 L27 63 L33 40 Z" fill="url(#gCoral)"/>
+    <path d="M44 34 L52 60 L42 56 L37 63 L31 40 Z" fill="url(#gBlue)"/>
+    <circle cx="32" cy="26" r="21" fill="url(#gGold)"/>
+    <circle cx="32" cy="26" r="15" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+    <path d="M32 15 L35.2 22 L42.6 22.7 L37 27.6 L38.6 35 L32 31.2 L25.4 35 L27 27.6 L21.4 22.7 L28.8 22 Z" fill="#fff"/>
+    <ellipse cx="24" cy="13" rx="7" ry="3.5" fill="#fff" fill-opacity=".55" transform="rotate(-30 24 13)"/>
+  </symbol>
+  <symbol id="i-brief" viewBox="0 0 64 64">
+    <rect x="23" y="9" width="18" height="12" rx="5" fill="none" stroke="url(#gMetalH)" stroke-width="4.5"/>
+    <rect x="7" y="20" width="50" height="38" rx="9" fill="#14168F"/>
+    <rect x="7" y="17" width="50" height="38" rx="9" fill="url(#gBlue)"/>
+    <path d="M7 33 H57" stroke="#0B1638" stroke-opacity=".25" stroke-width="3"/>
+    <rect x="27" y="29" width="10" height="9" rx="2.5" fill="url(#gGold)"/>
+    <path d="M13 23 Q22 20 34 21" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="i-cal" viewBox="0 0 64 64">
+    <rect x="8" y="15" width="48" height="44" rx="10" fill="#8A96B5"/>
+    <rect x="8" y="12" width="48" height="44" rx="10" fill="url(#gMetal)"/>
+    <path d="M8 22 a10 10 0 0 1 10 -10 h28 a10 10 0 0 1 10 10 v4 h-48 Z" fill="url(#gCoral)"/>
+    <rect x="19" y="6" width="6" height="13" rx="3" fill="url(#gMetalH)"/><rect x="39" y="6" width="6" height="13" rx="3" fill="url(#gMetalH)"/>
+    <text x="32" y="50" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="20" fill="#1F4BFF">22</text>
+  </symbol>
+  <symbol id="i-pin" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="59" rx="12" ry="3.5" fill="#0B1638" fill-opacity=".18"/>
+    <path d="M32 58 C32 58 12 37 12 25 A20 20 0 0 1 52 25 C52 37 32 58 32 58Z" fill="url(#gCoral)"/>
+    <circle cx="32" cy="25" r="8.5" fill="#fff"/>
+    <ellipse cx="23" cy="15" rx="6" ry="3.5" fill="#fff" fill-opacity=".5" transform="rotate(-35 23 15)"/>
+  </symbol>
+  <symbol id="i-people" viewBox="0 0 64 64">
+    <circle cx="44" cy="20" r="8" fill="url(#gMetalH)"/>
+    <path d="M30 50 a14 13 0 0 1 28 0 Z" fill="url(#gMetalH)"/>
+    <circle cx="25" cy="24" r="10" fill="url(#gGlobe)"/>
+    <path d="M7 56 a18 16 0 0 1 36 0 Z" fill="url(#gBlue)"/>
+    <ellipse cx="21" cy="19" rx="4" ry="2.5" fill="#fff" fill-opacity=".55" transform="rotate(-30 21 19)"/>
+  </symbol>
+  <symbol id="i-clock" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="27" fill="url(#gMetalH)"/>
+    <circle cx="32" cy="32" r="21" fill="url(#gDie)"/>
+    <path d="M32 18 V32 L41 38" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <circle cx="32" cy="32" r="3.5" fill="url(#gHub)"/>
+    <ellipse cx="24" cy="19" rx="7" ry="3.5" fill="#fff" fill-opacity=".4" transform="rotate(-30 24 19)"/>
+  </symbol>
+  <symbol id="i-ai" viewBox="0 0 64 64">
+    <path d="M28 6 Q31 25 50 28 Q31 31 28 50 Q25 31 6 28 Q25 25 28 6Z" fill="url(#gPink)"/>
+    <path d="M28 6 Q31 25 50 28 L28 28 Z" fill="#fff" fill-opacity=".35"/>
+    <path d="M48 36 Q49.5 45 58 46.5 Q49.5 48 48 57 Q46.5 48 38 46.5 Q46.5 45 48 36Z" fill="url(#gBlue)"/>
+    <circle cx="51" cy="12" r="4" fill="url(#gCoral)"/>
+  </symbol>
+  <symbol id="i-stack" viewBox="0 0 64 64">
+    <rect x="10" y="44" width="44" height="13" rx="6.5" fill="url(#gBlue)"/>
+    <rect x="16" y="28" width="34" height="13" rx="6.5" fill="url(#gGreen)"/>
+    <rect x="22" y="12" width="24" height="13" rx="6.5" fill="url(#gCoral)"/>
+    <path d="M15 48 H34 M21 32 H34 M27 16 H36" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-trophy" viewBox="0 0 64 64">
+    <path d="M18 14 C6 14 8 32 22 32 M46 14 C58 14 56 32 42 32" stroke="url(#gGold)" stroke-width="4.5" fill="none"/>
+    <path d="M17 8 H47 V22 A15 15 0 0 1 17 22 Z" fill="url(#gGold)"/>
+    <rect x="28" y="36" width="8" height="10" fill="#D9692A"/>
+    <rect x="18" y="46" width="28" height="11" rx="4" fill="url(#gBlue)"/>
+    <path d="M32 13 L34 18 L39 18.3 L35 21.5 L36.4 26.5 L32 23.6 L27.6 26.5 L29 21.5 L25 18.3 L30 18 Z" fill="#fff"/>
+    <path d="M21 11 V21" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand" aria-label="2027 ADI Tech Day 首頁">
+      <img src="img/logo-adi.png" alt="Analog Devices">
+      <span class="mini"><b><i>2027</i>ADI</b>TECH DAY</span>
+    </a>
+    <nav class="nav-links" aria-label="頁面導覽">
+      <a href="#gain">你會得到</a><a href="#adi">關於 ADI</a><a href="#teams">車隊分享</a><a href="#agenda">議程</a><a href="#apply">報名資訊</a>
+    </nav>
+    <a href="https://page.cashier.ecpay.com.tw/forms/dMGF" class="btn" target="_blank" rel="noopener">立即報名</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- ═════ HERO ═════ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-in">
+      <!-- 遠景：模糊光球 -->
+      <span class="depth orb blue"  style="left:-90px;top:-30px;width:150px;height:150px;filter:blur(6px);opacity:.35" aria-hidden="true"></span>
+      <span class="depth orb pink"  style="right:-110px;top:60px;width:120px;height:120px;filter:blur(5px);opacity:.4" aria-hidden="true"></span>
+      <span class="depth orb coral" style="left:-40px;top:300px;width:60px;height:60px;filter:blur(3px);opacity:.45" aria-hidden="true"></span>
+      <span class="depth orb metal" style="right:-60px;top:340px;width:84px;height:84px;filter:blur(4px);opacity:.5" aria-hidden="true"></span>
+
+      <div class="track" role="heading" aria-level="1" aria-label="2027 ADI Tech Day，2027 年 1 月 22 日">
+        <span class="spark" style="left:3%;top:-26px;width:14px;height:14px;background:var(--coral)" aria-hidden="true"></span>
+        <span class="spark" style="left:22%;top:-10px;width:8px;height:8px;background:var(--blue)" aria-hidden="true"></span>
+        <span class="spark" style="left:-3%;top:calc(var(--rh) * 2.4);width:10px;height:10px;background:var(--blue-l)" aria-hidden="true"></span>
+        <span class="spark" style="right:0;top:calc(var(--rh) * 3 + 22px);width:12px;height:12px;background:var(--coral)" aria-hidden="true"></span>
+
+        <div class="row r1" style="--bl:28%;--br:5%;--pr:calc(5% + 8px)" aria-hidden="true">
+          <span class="sheen" style="--dl:0s"></span>
+          <span class="cap"><span class="c">2027</span>&nbsp;ADI</span>
+          <span class="node chipnode push"><span class="orb coral"></span><svg class="chip3d" viewBox="0 0 120 100"><use href="#i-chip"/></svg></span>
+        </div>
+        <div class="row r2" style="--bl:0;--br:20%;--pr:3%" aria-hidden="true">
+          <span class="sheen" style="--dl:.35s"></span>
+          <span class="on-blue">TECH DAY</span>
+          <span class="node orb metal ring"><svg class="ico"><use href="#i-globe"/></svg></span>
+          <span class="card push"><svg class="ico"><use href="#i-pin"/></svg><span><small>FIRST STUDENT EVENT</small><b>首次邀請學生走進 ADI 台北辦公室</b></span></span>
+        </div>
+        <div class="row r3" style="--bl:12%;--br:0;--pl:calc(12% + 8px);--pr:8px" aria-hidden="true">
+          <span class="sheen" style="--dl:.7s"></span>
+          <span class="node orb blue ring"><svg class="ico"><use href="#i-wheel"/></svg></span>
+          <span class="cap">01.22<span class="c">&nbsp;FRI</span></span>
+          <span class="node orb metal ring battery"><svg class="ico"><use href="#i-battery"/></svg></span>
+          <a class="go push" href="https://page.cashier.ecpay.com.tw/forms/dMGF" target="_blank" rel="noopener" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+
+      <div class="card m-open"><svg class="ico"><use href="#i-pin"/></svg><span><small>FIRST STUDENT EVENT</small><b>首次邀請學生走進 ADI 台北辦公室</b></span></div>
+
+      <div class="hero-copy">
+        <p><b>產品、技術、銷售、HR 整個團隊</b>都在現場。<br>聽六校電動賽車隊分享 BMS 實作與國際賽事經驗，和 ADI 工程師面對面聊職涯，完成活動取得 <b>IET 國際認證證書</b>。</p>
+        <div class="cta">
+          <a class="btn" href="https://page.cashier.ecpay.com.tw/forms/dMGF" target="_blank" rel="noopener">立即報名<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+          <a class="btn line" href="#agenda">看議程</a>
+        </div>
+      </div>
+
+      <div class="info" aria-label="活動資訊">
+        <div><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><div><span>DATE</span><b>2027.01.22（五）</b><small>11:30 – 17:00</small></div></div>
+        <div><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><div><span>VENUE</span><b>ADI 台北辦公室</b><small>信義區松高路 77 號 27F</small></div></div>
+        <div><svg class="ico" aria-hidden="true"><use href="#i-people"/></svg><div><span>SEATS</span><b>25 位</b><small>額滿為止</small></div></div>
+        <div><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><div><span>DEADLINE</span><b>2026.12.25（五）</b><small>額滿即提前截止</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 你會得到(含標籤滾動帶) ═════ -->
+<section class="bg-ice" id="gain">
+  <div class="marquee" aria-hidden="true">
+    <div class="mq">
+      <span class="b"><i class="orb coral"></i>#BMS 電池管理</span><span><i class="orb blue"></i>#類比晶片</span><span><i class="orb pink"></i>#電源管理</span><span><i class="orb metal"></i>#FormulaStudent</span><span class="b"><i class="orb coral"></i>#職涯交流</span><span><i class="orb blue"></i>#國際企業</span><span><i class="orb pink"></i>#AI 與工程</span><span><i class="orb metal"></i>#IET 證書</span><span><i class="orb blue"></i>#電動賽車</span>
+      <span class="b"><i class="orb coral"></i>#BMS 電池管理</span><span><i class="orb blue"></i>#類比晶片</span><span><i class="orb pink"></i>#電源管理</span><span><i class="orb metal"></i>#FormulaStudent</span><span class="b"><i class="orb coral"></i>#職涯交流</span><span><i class="orb blue"></i>#國際企業</span><span><i class="orb pink"></i>#AI 與工程</span><span><i class="orb metal"></i>#IET 證書</span><span><i class="orb blue"></i>#電動賽車</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">What you get</span>
+      <h2 class="h2">一個下午，帶走四個<span class="hcap">收穫</span></h2>
+      <p class="lead">寒假不只是休息，用一個下午，為下學期和未來的方向充電。</p>
+    </div>
+    <div class="gains">
+      <div class="gain hl"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><h3>走進國際企業</h3><p>首次邀請學生走進 ADI 台北辦公室，在活動會議室和 ADI 團隊交流。</p><span class="tag">GLOBAL COMPANY</span></div>
+      <div class="gain"><svg class="ico" aria-hidden="true"><use href="#i-battery"/></svg><h3>看懂硬體實作</h3><p>六校車隊拆解電動賽車的電池管理系統，從設計到上賽道的真實經驗。</p><span class="tag">BMS · HANDS-ON</span></div>
+      <div class="gain"><svg class="ico" aria-hidden="true"><use href="#i-brief"/></svg><h3>職涯面對面</h3><p>產品、技術、銷售、HR 都在現場，一次問清楚半導體業有哪些職位、需要什麼能力。</p><span class="tag">CAREER</span></div>
+      <div class="gain"><svg class="ico" aria-hidden="true"><use href="#i-medal"/></svg><h3>IET 國際證書</h3><p>與 IET Winter School 合辦，完成活動即取得 IET 國際認證證書。</p><span class="tag">CERTIFICATE</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 關於 ADI ═════ -->
+<section id="adi">
+  <div class="wrap">
+    <div class="adi-in">
+      <div class="adi-photo">
+        <div class="frame"><img src="img/adi-reception.jpg" alt="ADI 台北辦公室接待區"></div>
+        <svg class="ico sticker" aria-hidden="true"><use href="#i-globe"/></svg>
+        <div class="capt"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><div><b>ADI 台北辦公室 27F</b><small>本次活動地點</small></div></div>
+      </div>
+      <div>
+        <span class="eyebrow">About ADI</span>
+        <h2 class="h2">全球<span class="hcap">類比半導體</span>領導企業</h2>
+        <p class="lead">Analog Devices（那斯達克：ADI）成立於 1965 年，總部位於美國麻州。ADI 的類比、混合訊號與電源管理技術串連實體與數位世界，應用在汽車、工業自動化、醫療、通訊與航太；電動車的電池管理正是核心應用之一。</p>
+        <div class="stats">
+          <div class="stat hl"><b>31</b><span>個國家設有據點</span></div>
+          <div class="stat"><b>$11.0B</b><span>年營收（FY2025）</span></div>
+          <div class="stat"><b>24,000</b><span>名員工</span></div>
+          <div class="stat"><b>13,000+</b><span>位工程師</span></div>
+        </div>
+        <p class="src">資料來源：analog.com，數據截至 ADI 2025 財年。</p>
+      </div>
+    </div>
+
+    <div class="map">
+      <div class="map-head">
+        <h3>ADI 全球區域總部與據點</h3>
+        <p>總部位於美國麻州 Wilmington</p>
+      </div>
+      <svg id="worldmap" viewBox="0 0 1000 440" role="img" aria-label="ADI 全球據點地圖，台北連線到各地據點"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 車隊分享 ═════ -->
+<section class="teams" id="teams">
+  <div class="ghost" aria-hidden="true">BMS</div>
+  <div class="wrap">
+    <div class="teams-head">
+      <div>
+        <span class="eyebrow">Formula Student Talk</span>
+        <h2 class="h2">六校車隊，<br>分享怎麼把<span class="hcap">技術做出來</span></h2>
+      </div>
+      <p class="lead">六支電動方程式學生車隊，用 ADI 元件打造賽車的電池管理系統。不只講技術，也談能力怎麼建立、AI 帶來的改變，以及站上國際賽場的經驗。</p>
+    </div>
+    <div class="topics">
+      <div class="topic hl"><svg class="ico chipfit" aria-hidden="true"><use href="#i-chip"/></svg><div><h3>技術實作</h3><p>各隊 BMS 架構、電芯量測與保護設計，以及用 ADI 產品做出的成果。</p><div class="tags"><span>#BMS</span><span>#電芯監測</span><span>#高壓安全</span></div></div></div>
+      <div class="topic"><svg class="ico" aria-hidden="true"><use href="#i-stack"/></svg><div><h3>能力怎麼建立</h3><p>學生團隊怎麼分工、傳承，把沒碰過的技術一步一步做出來。</p><div class="tags"><span>#從零開始</span><span>#跨領域分工</span><span>#團隊傳承</span></div></div></div>
+      <div class="topic"><svg class="ico" aria-hidden="true"><use href="#i-ai"/></svg><div><h3>AI 帶來的轉變</h3><p>AI 工具進入設計、模擬與除錯之後，車隊的工作方式改變了什麼。</p><div class="tags"><span>#AI輔助設計</span><span>#模擬與除錯</span></div></div></div>
+      <div class="topic"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg><div><h3>國際賽事經驗</h3><p>到日本、德國等國際賽事，和各國隊伍同場競技學到的事。</p><div class="tags"><span>#FSAEJapan</span><span>#FormulaStudentGermany</span></div></div></div>
+    </div>
+    <div class="schools">
+      <span class="l">TEAMS</span>
+      <span class="school"><i class="orb blue"></i>臺大</span>
+      <span class="school"><i class="orb pink"></i>清大</span>
+      <span class="school"><i class="orb coral"></i>陽交大</span>
+      <span class="school"><i class="orb metal"></i>成大</span>
+      <span class="school"><i class="orb blue"></i>臺科大</span>
+      <span class="school"><i class="orb pink"></i>北科大</span>
+    </div>
+    <p class="note">※ 實際分享內容依現場安排調整。</p>
+  </div>
+</section>
+
+<!-- ═════ 議程 ═════ -->
+<section class="bg-ice agenda" id="agenda">
+  <div class="ghost" aria-hidden="true">01.22</div>
+  <div class="wrap agenda-in">
+    <div>
+      <span class="eyebrow">Agenda</span>
+      <h2 class="h2">一個下午，<br><span class="hcap">技術・產業・人才</span></h2>
+      <p class="lead">從車隊的實戰經驗，到 ADI 的產業觀點與職涯發展。</p>
+      <div class="datecap"><span class="orb metal"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></span><div><b>01.22 FRI</b><span>2027 ・ 11:30 – 17:00</span></div></div>
+    </div>
+    <div>
+      <ol class="tl">
+        <li><span class="time">11:30</span><div class="slot"><h3>報到</h3><p>ADI 台北辦公室 27 樓</p></div></li>
+        <li><span class="time">12:00</span><div class="slot"><h3>午餐交流</h3><p>活動提供午餐</p></div></li>
+        <li class="pm"><span class="time">下午</span><div class="slot">
+          <h3>主題分享與交流</h3>
+          <ol class="sub-l">
+            <li><div><b>Opening</b><span>ADI 開場致詞</span></div></li>
+            <li><div><b>車隊技術分享</b><span>六校賽車隊（臺大、清大、陽交大、成大、臺科大、北科大）BMS 技術簡報</span></div></li>
+            <li><div><b>車隊技術展示</b><span>以 ADI 產品實作的技術成果，現場與車隊成員交流</span></div></li>
+            <li><div><b>HR 人才分享</b><span>ADI 人才發展與職涯路徑</span></div></li>
+            <li><div><b>技術趨勢分享</b><span>ADI 技術主管談產業趨勢</span></div></li>
+          </ol>
+        </div></li>
+        <li><span class="time">約 17:00</span><div class="slot"><h3>活動結束</h3></div></li>
+      </ol>
+      <p class="note">※ 以上為暫定議程，主辦單位保留調整活動內容、時間與議程的權利，如有異動將以 Email 通知報名學員。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 報名資訊 ═════ -->
+<section class="apply" id="apply">
+  <div class="ghost" aria-hidden="true">25</div>
+  <div class="wrap">
+    <div class="apply-head">
+      <div>
+        <span class="eyebrow">How to Apply</span>
+        <h2 class="h2">名額 25 位，<span class="hcap">額滿為止</span></h2>
+      </div>
+      <p class="lead">報名截止 2026.12.25（五），額滿即提前截止。完成報名後會收到 Email 確認信。</p>
+    </div>
+    <div class="apply-in">
+      <div class="box">
+        <h3>適合對象</h3>
+        <ul class="chk">
+          <li>對硬體實作有興趣的工程領域學生</li>
+          <li>想了解半導體產業、為未來求職做準備</li>
+          <li>已有相關技術經驗，想和業界交流</li>
+        </ul>
+        <p class="dress"><b>服裝提醒｜</b>當天請穿著正式服裝出席。</p>
+      </div>
+      <div class="box">
+        <h3>報名流程</h3>
+        <ol class="steps">
+          <li><div><b>點擊「立即報名」</b><span>進入報名頁面</span></div></li>
+          <li><div><b>完成報名手續</b><span>依報名頁面指示填寫資料</span></div></li>
+          <li><div><b>收到確認信</b><span>完成報名後以 Email 寄出</span></div></li>
+          <li><div><b>1/22 出席</b><span><em>11:30</em> 報到，請穿著正式服裝</span></div></li>
+        </ol>
+      </div>
+    </div>
+    <div class="iet">
+      <svg class="ico" aria-hidden="true"><use href="#i-medal"/></svg>
+      <div>
+        <span class="eyebrow">IET Certificate</span>
+        <h3>完成活動，<br>取得 IET 國際認證證書</h3>
+        <p>本活動與 IET Winter School 合辦。IET（The Institution of Engineering and Technology）是歐洲規模最大的工程學會，與美國 IEEE 同為世界級的工程與技術組織。</p>
+      </div>
+      <div class="iet-nums">
+        <div><b>1871</b><span>年成立</span></div>
+        <div><b>127</b><span>個國家</span></div>
+        <div><b>15萬+</b><span>名會員</span></div>
+      </div>
+    </div>
+    <p class="disc">※ 名額有限，額滿即提前截止；主辦單位保留調整活動內容之權利。</p>
+  </div>
+</section>
+
+<!-- ═════ 合作單位 ═════ -->
+<div class="wrap partners">
+  <span class="l">ORGANIZERS</span>
+  <div class="logos">
+    <div class="logo"><img src="img/partner-adi.png" alt="Analog Devices"></div>
+    <div class="logo"><img src="img/partner-istunet.png" alt="iStuNet 輔宏"></div>
+    <div class="logo"><img src="img/partner-iet.png" alt="IET"></div>
+  </div>
+</div>
+
+<!-- ═════ 結尾：報名＋交通 ═════ -->
+<div class="wrap final" id="visit">
+  <div class="endcta">
+    <span class="orb coral" aria-hidden="true"></span>
+    <svg class="chip3d" viewBox="0 0 120 100" aria-hidden="true"><use href="#i-chip"/></svg>
+    <div>
+      <small>DEADLINE</small>
+      <div class="big">12.25</div>
+      <p>名額 25 位，額滿為止。完成報名後會收到 Email 確認信。</p>
+    </div>
+    <a class="btn white" href="https://page.cashier.ecpay.com.tw/forms/dMGF" target="_blank" rel="noopener">立即報名<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+  </div>
+  <div class="visit">
+    <div class="visit-info">
+      <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
+      <div>
+        <h3>台灣亞德諾半導體（ADI）台北辦公室</h3>
+        <p>114 臺北市信義區松高路 77 號 27 樓</p>
+        <a class="mail" href="mailto:istunetwork@gmail.com">istunetwork@gmail.com</a>
+      </div>
+    </div>
+    <iframe loading="lazy" title="ADI 台北辦公室地圖" src="https://www.google.com/maps?q=%E5%8F%B0%E7%81%A3%E4%BA%9E%E5%BE%B7%E8%AB%BE%E5%8D%8A%E5%B0%8E%E9%AB%94%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8&output=embed"></iframe>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap ft">
+    <b>2027 ADI TECH <em>DAY</em></b>
+    <span>ADI × iStuNet × IET ・ 主辦單位保留活動內容調整之權利</span>
+  </div>
+</footer>
+
+<script>
+var nav=document.getElementById('nav');
+addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>8)},{passive:true});
+</script>
+<!-- 世界地圖(d3 + world-atlas；沒有網路時地圖不顯示，下方據點標籤仍在) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+(function(){
+  var el=document.getElementById('worldmap');
+  if(!window.d3||!window.topojson||!el) return;
+  var svg=d3.select(el);
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 讓整個世界(不含南極)縮放進框內，四周留邊 */
+  var ext=[];for(var lo=-180;lo<=180;lo+=10){ext.push([lo,83]);ext.push([lo,-56]);}
+  var proj=d3.geoNaturalEarth1().rotate([-15,0]).fitExtent([[24,18],[976,422]],{type:'MultiPoint',coordinates:ext});
+  var path=d3.geoPath(proj);
+  var defs=svg.append('defs');
+  defs.append('pattern').attr('id','mdots').attr('width',7).attr('height',7).attr('patternUnits','userSpaceOnUse')
+    .append('circle').attr('cx',3.5).attr('cy',3.5).attr('r',1.5).attr('fill','#C3CEF2');
+  var glow=defs.append('filter').attr('id','mglow').attr('x','-50%').attr('y','-50%').attr('width','200%').attr('height','200%');
+  glow.append('feGaussianBlur').attr('stdDeviation',2.2).attr('result','b');
+  var fm=glow.append('feMerge'); fm.append('feMergeNode').attr('in','b'); fm.append('feMergeNode').attr('in','SourceGraphic');
+  var TPE=[121.57,25.04];
+  var sites=[
+    {n:'WILMINGTON',p:[-71.17,42.55],hq:1,zh:'美國・全球總部',side:'up',a:'middle'},
+    {n:'LIMERICK',p:[-8.63,52.66],zh:'愛爾蘭',side:'up',a:'middle'},
+    {n:'MUNICH',p:[11.58,48.14],zh:'德國',side:'down',a:'middle'},
+    {n:'SHANGHAI',p:[121.47,31.23],zh:'中國',side:'up',a:'end',gap:34},
+    {n:'TOKYO',p:[139.77,35.66],zh:'日本',side:'up',a:'start',gap:34}
+  ];
+  /* 其他據點：只畫小點，不標名稱 */
+  var minor=[
+    [-121.89,37.34],[-122.81,45.49],[-122.4,45.59],[-79.79,36.07],[-104.82,38.83],[-97.74,30.27],[-71.37,42.6],
+    [-3.19,55.95],[-0.38,39.47],[28.98,41.01],[23.6,46.77],[26.1,44.43],[12.57,55.68],
+    [116.4,39.9],[114.06,22.54],[135.5,34.69],[126.98,37.57],[78.49,17.39],[77.59,12.97],[100.33,5.41],[103.82,1.35],[120.98,14.6],[120.9,14.33]
+  ];
+  function coord(p){var la=p[1],lo=p[0];return Math.abs(la).toFixed(1)+'°'+(la>=0?'N':'S')+' '+Math.abs(lo).toFixed(1)+'°'+(lo>=0?'E':'W');}
+  d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json').then(function(w){
+    /* 經緯網格＋點陣陸地 */
+    svg.append('path').datum(d3.geoGraticule10()).attr('d',path).attr('class','grat');
+    var landF=topojson.feature(w,w.objects.land);
+    (landF.features||[landF]).forEach(function(f){ if(f.geometry.type==='MultiPolygon') f.geometry.coordinates=f.geometry.coordinates.filter(function(poly){return poly[0].some(function(pt){return pt[1]>-58;});}); });
+    svg.append('path').datum(landF).attr('d',path).attr('fill','url(#mdots)');
+    var t=proj(TPE);
+    /* 弧線控制點：沿兩點連線的垂直方向往外拱，避免南北向的短線扭曲 */
+    function ctrl(a,b,lift){var dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=dy/l,ny=-dx/l; if(ny>0||(Math.abs(ny)<.2&&nx>0)){nx=-nx;ny=-ny;} return [(a[0]+b[0])/2+nx*lift,(a[1]+b[1])/2+ny*lift];}
+    /* 區域網絡：各據點用短線連到最近的區域總部；台北只連 5 個區域總部 */
+    var hqs=sites.map(function(s){return proj(s.p);});
+    var g=svg.append('g'), gh=svg.append('g');
+    /* 其他據點只畫點(加淡光暈)，不拉線，畫面保持乾淨 */
+    sites.forEach(function(s,i){
+      var e=proj(s.p), mx=(t[0]+e[0])/2, my=(t[1]+e[1])/2;
+      var len=Math.hypot(e[0]-t[0],e[1]-t[1]);
+      var c=ctrl(t,e,s.lift||Math.min(150,len*.32));     /* 沿垂直方向往外拱 */
+      var d='M'+t[0]+','+t[1]+' Q'+c[0]+','+c[1]+' '+e[0]+','+e[1];
+      var gid='ag'+i;
+      var lg=defs.append('linearGradient').attr('id',gid).attr('gradientUnits','userSpaceOnUse')
+        .attr('x1',t[0]).attr('y1',t[1]).attr('x2',e[0]).attr('y2',e[1]);
+      lg.append('stop').attr('offset',0).attr('stop-color','#FF6A4D');
+      lg.append('stop').attr('offset',.55).attr('stop-color','#6C86FF');
+      lg.append('stop').attr('offset',1).attr('stop-color','#1F4BFF');
+      /* 不畫連線 */
+    });
+    minor.forEach(function(p){var xy=proj(p);svg.append("circle").attr("cx",xy[0]).attr("cy",xy[1]).attr("r",8).attr("class","minor-halo");svg.append("circle").attr('cx',xy[0]).attr('cy',xy[1]).attr('r',3.4).attr('class','minor');});
+    /* 據點：準星外環＋座標 */
+    /* 標註：文字放在據點上方、下方或右側，用短虛線拉回據點(上下錯落) */
+    var lay=svg.append('g'), lines=svg.append('g');
+    function callout(xy,o,name,zh,cls,r){
+      var a=o.a||'middle', x=xy[0], y, gap=o.gap||30;
+      if(o.side==='up') y=xy[1]-r-gap-14;
+      else if(o.side==='down') y=xy[1]+r+gap+10;
+      else {x=xy[0]+r+gap; y=xy[1]-2; a='start';}
+      var tx=lay.append('text').attr('x',x).attr('y',y).attr('text-anchor',a);
+      tx.append('tspan').attr('class','lb'+cls).text(name);
+      tx.append('tspan').attr('class','co'+cls).attr('x',x).attr('dy',14).text(zh);
+      var b=tx.node().getBBox(), d;
+      if(o.side==='up') d='M'+xy[0]+','+(xy[1]-r-2)+' V'+(b.y+b.height+3);
+      else if(o.side==='down') d='M'+xy[0]+','+(xy[1]+r+2)+' V'+(b.y-3);
+      else d='M'+(xy[0]+r+2)+','+xy[1]+' H'+(b.x-5);
+      lines.append('path').attr('class','leader'+cls).attr('d',d);
+    }
+    sites.forEach(function(s){
+      var xy=proj(s.p), c=s.hq?'#0B1638':'#1F4BFF';
+      svg.append('circle').attr('cx',xy[0]).attr('cy',xy[1]).attr('r',s.hq?11:7).attr('class','ring').attr('stroke',c);
+      svg.append('circle').attr('cx',xy[0]).attr('cy',xy[1]).attr('r',s.hq?5.5:4).attr('fill',c);
+      callout(xy,s,s.hq?s.n+' · HQ':s.n,s.zh,s.hq?' hq':'',s.hq?11:7);
+    });
+    /* 台北：同心環＋十字準星＋脈動 */
+    var tp=svg.append('g').attr('transform','translate('+t[0]+','+t[1]+')');
+    var pulse=tp.append('circle').attr('r',10).attr('fill','#FF6A4D').attr('opacity',.3);
+    if(!still){
+      pulse.append('animate').attr('attributeName','r').attr('values','8;16;8').attr('dur','2.4s').attr('repeatCount','indefinite');
+      pulse.append('animate').attr('attributeName','opacity').attr('values','.45;0;.45').attr('dur','2.4s').attr('repeatCount','indefinite');
+    }
+    tp.append('circle').attr('r',12).attr('fill','none').attr('stroke','#FF6A4D').attr('stroke-width',1.2).attr('stroke-dasharray','3 3').attr('opacity',.8);
+    /* 十字準星移除，避免擋到上海 */
+    tp.append('circle').attr('r',7).attr('fill','#FF6A4D').attr('stroke','#fff').attr('stroke-width',2.5);
+    callout(t,{side:'right',gap:14},'TAIPEI','台灣・本次活動',' tw',12);
+  }).catch(function(){ el.style.display='none'; });
+})();
+</script>
+</body>
+</html>
