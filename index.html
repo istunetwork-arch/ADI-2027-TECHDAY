@@ -890,5 +890,16 @@ addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>8)}
   }).catch(function(){ el.style.display='none'; });
 })();
 </script>
+<script>
+document.querySelectorAll('a[href*="ecpay"]').forEach(function (a) {
+  a.addEventListener('click', function () {
+    var pos = a.closest('header, nav') ? '頂部導覽'
+            : a.classList.contains('white') ? '頁尾'
+            : a.classList.contains('go') ? '首屏箭頭'
+            : '首屏按鈕';
+    gtag('event', 'register_click', { button_position: pos });
+  });
+});
+</script>
 </body>
 </html>
